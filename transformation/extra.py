@@ -50,7 +50,8 @@ def extra_classify(df):
                     F.trim(F.col("extra_decode")), 
                     object_schema
                 ).isNotNull()
-            ), 
+            ) &
+            (F.trim(F.col("extra_decode")).endswith("}")), 
             "OBJECT"
         ).when(
             F.trim(F.col("extra_decode")).startswith("[") &

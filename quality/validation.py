@@ -1,5 +1,8 @@
 from pyspark.sql import functions as F
-from rules import checking_empty_data
+from rules import checking_empty_data, checking_sentinel_value
+from transformation.domain import checking_valid_domain
+from transformation.id import checking_valid_guid, checking_valid_domain_guid, checking_valid_pageloadId
+from transformation.ip import checking_valid_ip
 
 
 def validate_core_fields(df):
@@ -47,7 +50,7 @@ def validate_core_fields(df):
                         checking_sentinel_value("guid"),
                         "guid_sentinel"
                     ).when(
-                        ~checking_valid_id("guid", pattern=guid_pattern),
+                        ~checking_valid_guid("guid", pattern=guid_pattern),
                         "guid_invalid_format"
                     ), 
                     F.when(
@@ -57,7 +60,7 @@ def validate_core_fields(df):
                         checking_sentinel_value("domain_guid"),
                         "domain_guid_sentinel"
                     ).when(
-                        ~checking_valid_id("domain_guid", pattern=domain_guid_pattern),
+                        ~checking_valid_domain_guid("domain_guid", pattern=domain_guid_pattern),
                         "domain_guid_invalid_format"
                     ),
                     F.when(
@@ -67,7 +70,7 @@ def validate_core_fields(df):
                         checking_sentinel_value("pageloadId"),
                         "pageloadId_sentinel"
                     ).when(
-                        ~checking_valid_id("pageloadId", pattern=pageloadId_pattern),
+                        ~checking_valid_pageloadId("pageloadId", pattern=pageloadId_pattern),
                         "pageloadId_invalid_format"
                     ),
                     F.when(

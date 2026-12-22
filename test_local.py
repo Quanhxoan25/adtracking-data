@@ -58,6 +58,7 @@ def run_pipeline(df):
     # reads their error codes from error_reason.
     df = checking_valid_full_path(df)
     return df
+
 df = run_pipeline(df)
 
 full_path_errors = ["full_path_domain_mismatch", "full_path_path_mismatch", 
